@@ -6,6 +6,7 @@
   <meta content="#090914" name="theme-color" />
   <meta content="DANGER MAZE — Projet Java Open Source v1.14" name="description" />
   <title>DANGER MAZE - 1.14</title>
+  <link rel="icon" href="DangerMaze.ico" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
@@ -377,6 +378,20 @@
       font-size: 18px;
     }
 
+    .jdk-steps {
+      padding-left: 22px;
+      color: var(--muted);
+      font-size: 17px;
+    }
+    .jdk-steps li {
+      margin: 8px 0;
+    }
+    .jdk-steps code {
+      color: var(--yellow);
+      background: var(--surface-alt);
+      padding: 2px 5px;
+    }
+
     .notice {
       margin-top: 20px;
       background: rgba(50, 246, 255, 0.05);
@@ -491,28 +506,48 @@
       </div>
     </section>
 
-    <!-- PREREQUIS JAVA -->
+    <!-- INSTALLATION JAVA / JDK -->
     <section id="jdk">
-      <h2 class="section-title" data-i18n="jTitle">ENVIRONNEMENT DE DÉVELOPPEMENT</h2>
-      <p class="section-desc" data-i18n="jDesc">Pour compiler et exécuter ce code source Java, assurez-vous d'avoir le JDK installé.</p>
+      <h2 class="section-title" data-i18n="jTitle">INSTALLER JAVA (JDK)</h2>
+      <p class="section-desc" data-i18n="jDesc">Suivez les étapes correspondant à votre version de Windows.</p>
 
       <div class="jdk-grid">
         <div class="jdk-card">
           <span style="color: var(--yellow); font-size: 15px;" class="pixel-font">WINDOWS 10</span>
           <h3>Temurin JDK 21</h3>
-          <p data-i18n="win10Desc">Recommandé pour les utilisateurs sur Windows 10.</p>
+          <p data-i18n="jdk21Intro">Installation recommandée pour Windows 10.</p>
           <a class="jdk-link" href="https://adoptium.net/fr/temurin/releases?arch=x64&os=windows&version=21" target="_blank" rel="noopener">Télécharger JDK 21 ↗</a>
+          <ol class="jdk-steps" data-i18n-list="jdk21Steps">
+            <li>Ouvrez la page de téléchargement Temurin JDK 21.</li>
+            <li>Choisissez Windows, x64 et le programme d'installation .msi.</li>
+            <li>Lancez le fichier téléchargé et suivez l'assistant d'installation.</li>
+            <li>Si les options sont proposées, activez l'ajout au PATH et la définition de JAVA_HOME.</li>
+            <li>Terminez l'installation, puis fermez et rouvrez votre terminal.</li>
+            <li>Vérifiez avec <code>java -version</code> et <code>javac -version</code>.</li>
+          </ol>
         </div>
+
         <div class="jdk-card">
           <span style="color: var(--yellow); font-size: 15px;" class="pixel-font">WINDOWS 11</span>
           <h3>Temurin JDK 25</h3>
-          <p data-i18n="win11Desc">Recommandé pour une compatibilité optimale sur Windows 11.</p>
+          <p data-i18n="jdk25Intro">Installation recommandée pour Windows 11.</p>
           <a class="jdk-link" href="https://adoptium.net/fr/temurin/releases?arch=x64&os=windows&version=25" target="_blank" rel="noopener">Télécharger JDK 25 ↗</a>
+          <ol class="jdk-steps" data-i18n-list="jdk25Steps">
+            <li>Ouvrez la page de téléchargement Temurin JDK 25.</li>
+            <li>Choisissez Windows, x64 et le programme d'installation .msi.</li>
+            <li>Lancez le fichier téléchargé et suivez l'assistant d'installation.</li>
+            <li>Si les options sont proposées, activez l'ajout au PATH et la définition de JAVA_HOME.</li>
+            <li>Terminez l'installation, puis fermez et rouvrez votre terminal.</li>
+            <li>Vérifiez avec <code>java -version</code> et <code>javac -version</code>.</li>
+          </ol>
         </div>
       </div>
 
       <div class="notice" data-i18n="noteJdk">
-        ℹ️ Une seule installation du JDK suffit pour compiler et exécuter le projet sur votre machine.
+        ℹ️ Il suffit d'installer un seul JDK compatible avec votre système. Pour Danger Maze, utilisez celui indiqué pour votre version de Windows.
+      </div>
+      <div class="notice" data-i18n="jdkTrouble">
+        Si la commande n'est pas reconnue, redémarrez votre terminal ou votre ordinateur. Vérifiez ensuite que le JDK a bien été ajouté au PATH.
       </div>
     </section>
   </main>
@@ -541,19 +576,17 @@
       mazeContainer.appendChild(div);
     });
 
-    // Son de clic interactif optionnel
-    let clickSound = null;
-    document.addEventListener('click', () => {
-      if (!clickSound) {
-        clickSound = new Audio('sons/select.wav');
-      }
-    }, { once: true });
+    // Son de clic : le fichier doit être placé dans /sons/select.wav
+    const clickSound = new Audio('sons/select.wav');
+    clickSound.preload = 'auto';
 
     document.addEventListener('click', (e) => {
-      if (e.target.closest('a, button') && clickSound) {
-        clickSound.currentTime = 0;
-        clickSound.play().catch(err => console.log("Audio non chargé ou optionnel :", err));
-      }
+      if (!e.target.closest('a, button')) return;
+
+      clickSound.currentTime = 0;
+      clickSound.play().catch(err => {
+        console.warn("Impossible de lire sons/select.wav :", err);
+      });
     });
 
     // Traductions FR / EN dynamiques
@@ -577,11 +610,28 @@
         boxEnTitle: "🇬🇧 ENGLISH VERSION",
         boxEnDesc: "Includes : EN Code + Script + Sound folder",
         noteFiles: "💡 Conseil : Une fois téléchargé, faites un clic droit sur le fichier `.zip` et choisissez \"Extraire tout\" pour jouer immédiatement.",
-        jTitle: "ENVIRONNEMENT DE DÉVELOPPEMENT",
-        jDesc: "Pour compiler et exécuter ce code source Java, assurez-vous d'avoir le JDK installé.",
-        win10Desc: "Recommandé pour les utilisateurs sur Windows 10.",
-        win11Desc: "Recommandé pour une compatibilité optimale sur Windows 11.",
-        noteJdk: "ℹ️ Une seule installation du JDK suffit pour compiler et exécuter le projet sur votre machine."
+        jTitle: "INSTALLER JAVA (JDK)",
+        jDesc: "Suivez les étapes correspondant à votre version de Windows.",
+        jdk21Intro: "Installation recommandée pour Windows 10.",
+        jdk25Intro: "Installation recommandée pour Windows 11.",
+        jdk21Steps: [
+          "Ouvrez la page de téléchargement Temurin JDK 21.",
+          "Choisissez Windows, x64 et le programme d'installation .msi.",
+          "Lancez le fichier téléchargé et suivez l'assistant d'installation.",
+          "Si les options sont proposées, activez l'ajout au PATH et la définition de JAVA_HOME.",
+          "Terminez l'installation, puis fermez et rouvrez votre terminal.",
+          "Vérifiez avec java -version et javac -version."
+        ],
+        jdk25Steps: [
+          "Ouvrez la page de téléchargement Temurin JDK 25.",
+          "Choisissez Windows, x64 et le programme d'installation .msi.",
+          "Lancez le fichier téléchargé et suivez l'assistant d'installation.",
+          "Si les options sont proposées, activez l'ajout au PATH et la définition de JAVA_HOME.",
+          "Terminez l'installation, puis fermez et rouvrez votre terminal.",
+          "Vérifiez avec java -version et javac -version."
+        ],
+        noteJdk: "ℹ️ Il suffit d'installer un seul JDK compatible avec votre système. Pour Danger Maze, utilisez celui indiqué pour votre version de Windows.",
+        jdkTrouble: "Si la commande n'est pas reconnue, redémarrez votre terminal ou votre ordinateur. Vérifiez ensuite que le JDK a bien été ajouté au PATH."
       },
       en: {
         badge: "● JAVA OPEN SOURCE PROJECT",
@@ -602,21 +652,44 @@
         boxEnTitle: "🇬🇧 ENGLISH VERSION",
         boxEnDesc: "Includes : EN Code + Script + Sound folder",
         noteFiles: "💡 Tip: Once downloaded, right-click the `.zip` file and select \"Extract All\" to play right away.",
-        jTitle: "DEVELOPMENT ENVIRONMENT",
-        jDesc: "To compile and run this Java source code, make sure you have the JDK installed.",
-        win10Desc: "Recommended for users on Windows 10.",
-        win11Desc: "Recommended for optimal compatibility on Windows 11.",
-        noteJdk: "ℹ️ A single JDK installation is enough to compile and run the project on your machine."
+        jTitle: "INSTALL JAVA (JDK)",
+        jDesc: "Follow the steps for your version of Windows.",
+        jdk21Intro: "Recommended installation for Windows 10.",
+        jdk25Intro: "Recommended installation for Windows 11.",
+        jdk21Steps: [
+          "Open the Temurin JDK 21 download page.",
+          "Choose Windows, x64 and the .msi installer.",
+          "Run the downloaded file and follow the installation wizard.",
+          "If the options are available, enable adding Java to PATH and setting JAVA_HOME.",
+          "Finish installation, then close and reopen your terminal.",
+          "Check with java -version and javac -version."
+        ],
+        jdk25Steps: [
+          "Open the Temurin JDK 25 download page.",
+          "Choose Windows, x64 and the .msi installer.",
+          "Run the downloaded file and follow the installation wizard.",
+          "If the options are available, enable adding Java to PATH and setting JAVA_HOME.",
+          "Finish installation, then close and reopen your terminal.",
+          "Check with java -version and javac -version."
+        ],
+        noteJdk: "ℹ️ You only need one JDK compatible with your system. For Danger Maze, use the version listed for your Windows version.",
+        jdkTrouble: "If the command is not recognized, restart your terminal or computer. Then check that the JDK was added to PATH."
       }
     };
 
     let lang = 'fr';
     document.getElementById('langToggle').addEventListener('click', () => {
       lang = lang === 'fr' ? 'en' : 'fr';
-      document.querySelectorAll('[data-i18n]').forEach(el => {
+      document.querySelectorAll('[data-i18n], [data-i18n-list]').forEach(el => {
         const key = el.getAttribute('data-i18n');
         if (translations[lang][key]) {
           el.innerHTML = translations[lang][key];
+        }
+        const listKey = el.getAttribute('data-i18n-list');
+        if (listKey && translations[lang][listKey]) {
+          el.innerHTML = translations[lang][listKey]
+            .map(step => `<li>${step}</li>`)
+            .join('');
         }
       });
     });
