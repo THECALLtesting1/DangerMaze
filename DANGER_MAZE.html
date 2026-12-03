@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1" name="viewport" />
+  <meta content="#090914" name="theme-color" />
+  <meta content="DANGER MAZE — Projet Java Open Source v1.14" name="description" />
+  <title>DANGER MAZE // PROJET JAVA OFFICIEL</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #090914;
+      --surface: #101326;
+      --surface-alt: #171b35;
+      --border: rgba(50, 246, 255, 0.25);
+      --pink: #ff3bd4;
+      --cyan: #32f6ff;
+      --yellow: #ffe66d;
+      --text: #f4f4ff;
+      --muted: #a9adc9;
+    }
+
+    * {
+      box-sizing: border-box;
+      border-radius: 2px;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'VT323', monospace;
+      font-size: 21px;
+      line-height: 1.5;
+      background-image: 
+        linear-gradient(rgba(50, 246, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(50, 246, 255, 0.03) 1px, transparent 1px);
+      background-size: 38px 38px;
+    }
+
+    .pixel-font {
+      font-family: 'Press Start 2P', monospace;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .wrap {
+      width: min(980px, 92vw);
+      margin: auto;
+    }
+
+    /* BARRE DE FENÊTRE / TOPBAR STYLE PROJET */
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 14px 20px;
+      background: var(--surface);
+      border-bottom: 3px solid var(--cyan);
+      box-shadow: 0 4px 20px rgba(50, 246, 255, 0.15);
+      margin-top: 15px;
+      border: 2px solid var(--cyan);
+    }
+
+    .window-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .window-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      background: var(--pink);
+      display: inline-block;
+    }
+    .dot:nth-child(2) { background: var(--yellow); }
+    .dot:nth-child(3) { background: var(--cyan); }
+
+    .brand {
+      font-size: 12px;
+      color: var(--cyan);
+      letter-spacing: 2px;
+    }
+
+    .top-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .version-tag {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--pink);
+      padding: 4px 8px;
+      font-size: 13px;
+    }
+
+    .lang-btn {
+      background: var(--bg);
+      color: var(--yellow);
+      border: 2px solid var(--yellow);
+      padding: 4px 10px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 9px;
+      cursor: pointer;
+    }
+
+    .lang-btn:hover {
+      background: var(--yellow);
+      color: #000;
+    }
+
+    /* HERO / ECRAN PRINCIPAL */
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      align-items: center;
+      gap: 36px;
+      padding: 45px 0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .badge {
+      display: inline-block;
+      color: var(--cyan);
+      background: rgba(50, 246, 255, 0.1);
+      border: 1px solid var(--cyan);
+      padding: 3px 10px;
+      font-size: 15px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: clamp(22px, 3.5vw, 34px);
+      line-height: 1.35;
+      margin: 0 0 16px 0;
+      color: var(--pink);
+      text-shadow: 3px 3px 0 #7d1b9b, 0 0 15px rgba(255, 59, 212, 0.5);
+    }
+
+    .hero h1 span {
+      color: var(--cyan);
+      text-shadow: 3px 3px 0 #075b8d, 0 0 15px rgba(50, 246, 255, 0.5);
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 21px;
+      margin: 0 0 24px 0;
+      max-width: 520px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 20px;
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      background: linear-gradient(135deg, #123b50, #101326);
+      color: #fff;
+      border: 2px solid var(--cyan);
+      cursor: pointer;
+      box-shadow: 0 0 12px rgba(50, 246, 255, 0.2);
+      transition: transform 0.1s;
+    }
+
+    .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 0 0 18px rgba(50, 246, 255, 0.5);
+    }
+
+    .btn.alt {
+      background: linear-gradient(135deg, #4a1646, #171126);
+      border-color: var(--pink);
+      box-shadow: 0 0 12px rgba(255, 59, 212, 0.2);
+    }
+
+    /* FENÊTRE DE JEU / MINI CONSOLE */
+    .console-window {
+      background: var(--surface);
+      border: 2px solid var(--pink);
+      box-shadow: 0 0 25px rgba(255, 59, 212, 0.15);
+    }
+
+    .window-titlebar {
+      background: var(--surface-alt);
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid var(--border);
+      font-size: 14px;
+      color: var(--pink);
+    }
+
+    .screen-view {
+      background: #050914;
+      aspect-ratio: 1.2;
+      display: grid;
+      grid-template-columns: repeat(11, 1fr);
+      grid-template-rows: repeat(9, 1fr);
+      gap: 3px;
+      padding: 12px;
+    }
+
+    .c-cell {
+      background: rgba(11, 18, 37, 0.6);
+    }
+    .c-wall {
+      background: linear-gradient(135deg, #163d65, #10213f);
+      border: 1px solid var(--cyan);
+    }
+    .c-player {
+      background: var(--yellow);
+      box-shadow: 0 0 8px var(--yellow);
+    }
+
+    .screen-caption {
+      padding: 10px;
+      text-align: center;
+      font-size: 16px;
+      color: var(--cyan);
+      letter-spacing: 2px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+
+    /* SECTIONS GENERALES */
+    section {
+      padding: 42px 0;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 15px;
+      color: var(--cyan);
+      text-shadow: 0 0 10px rgba(50, 246, 255, 0.4);
+      margin: 0 0 8px 0;
+    }
+
+    .section-desc {
+      color: var(--muted);
+      margin: 0 0 24px 0;
+      font-size: 19px;
+    }
+
+    /* MODES DE JEU */
+    .modes-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+    }
+
+    .mode-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 16px;
+      box-shadow: inset 0 0 10px rgba(0,0,0,0.5);
+    }
+
+    .mode-card h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: var(--yellow);
+      margin: 0 0 10px 0;
+    }
+
+    .mode-card p {
+      font-size: 17px;
+      color: var(--muted);
+      margin: 0;
+    }
+
+    /* FICHIERS DU PROJET (ZIP) */
+    .download-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .lang-box {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .lang-box h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 12px;
+      color: var(--pink);
+      margin: 0 0 15px 0;
+    }
+
+    .lang-box p {
+      color: var(--muted);
+      font-size: 18px;
+      margin-bottom: 20px;
+    }
+
+    .dl-package-btn {
+      display: inline-block;
+      width: 100%;
+      padding: 14px;
+      background: linear-gradient(135deg, #123b50, #101326);
+      color: var(--yellow);
+      font-family: 'Press Start 2P', monospace;
+      font-size: 10px;
+      border: 2px solid var(--cyan);
+      box-shadow: 0 0 15px rgba(50, 246, 255, 0.2);
+      cursor: pointer;
+      transition: transform 0.1s;
+    }
+
+    .dl-package-btn:hover {
+      transform: translateY(-2px);
+      background: var(--cyan);
+      color: #000;
+      border-color: var(--yellow);
+    }
+
+    /* JAVA SETUP */
+    .jdk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 20px;
+    }
+
+    .jdk-card {
+      background: var(--surface);
+      border: 2px solid var(--border);
+      padding: 20px;
+    }
+
+    .jdk-card h3 {
+      font-family: 'Press Start 2P', monospace;
+      font-size: 11px;
+      color: #fff;
+      margin: 8px 0;
+    }
+
+    .jdk-card p {
+      font-size: 17px;
+      color: var(--muted);
+      margin-bottom: 15px;
+    }
+
+    .jdk-link {
+      display: inline-block;
+      color: var(--cyan);
+      border-bottom: 1px dashed var(--cyan);
+      font-size: 18px;
+    }
+
+    .notice {
+      margin-top: 20px;
+      background: rgba(50, 246, 255, 0.05);
+      border-left: 4px solid var(--cyan);
+      padding: 12px 16px;
+      font-size: 18px;
+      color: var(--muted);
+    }
+
+    /* FOOTER */
+    .footer {
+      padding: 30px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 18px;
+    }
+
+    @media (max-width: 820px) {
+      .hero, .download-grid, .jdk-grid, .modes-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- BARRE DE FENÊTRE / TOPBAR STYLE PROJET -->
+  <header class="wrap topbar">
+    <div class="window-header">
+      <div class="window-dots">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <span class="brand pixel-font">DANGER_MAZE.java</span>
+    </div>
+    <div class="top-actions">
+      <span class="version-tag pixel-font">v1.14</span>
+      <button class="lang-btn" id="langToggle" type="button">FR / EN</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <!-- HERO SECTION -->
+    <section class="hero">
+      <div>
+        <span class="badge" data-i18n="badge">● PROJET OPEN SOURCE JAVA</span>
+        <h1 data-i18n="title">CODE SOURCE DU <span>LABYRINTHE</span></h1>
+        <p class="subtitle" data-i18n="subtitle">Téléchargez l'archive complète incluant le code source, le script de lancement et le dossier des sons.</p>
+        <div class="hero-actions">
+          <a class="btn" href="#sources" data-i18n="dlBtn">TÉLÉCHARGER LE PACK</a>
+          <a class="btn alt" href="#modes" data-i18n="modesBtn">ARCHITECTURE</a>
+        </div>
+      </div>
+      
+      <!-- FENÊTRE D'APERÇU DU CODE / GRILLE -->
+      <div class="console-window">
+        <div class="window-titlebar">
+          <span class="pixel-font">EngineView.java</span>
+          <span class="pixel-font" style="color:var(--yellow);">● COMPILED</span>
+        </div>
+        <div class="screen-view" id="miniMaze"></div>
+        <div class="screen-caption pixel-font">GRID_RENDERER // OK</div>
+      </div>
+    </section>
+
+    <!-- MODES DE JEU / ARCHITECTURE -->
+    <section id="modes">
+      <h2 class="section-title" data-i18n="mTitle">MODES IMPLÉMENTÉS</h2>
+      <p class="section-desc" data-i18n="mDesc">Structure des différents modules de jeu gérés dans le code.</p>
+      
+      <div class="modes-grid">
+        <div class="mode-card">
+          <h3>CLASSIC</h3>
+          <p data-i18n="mClassic">Gestion de 100 niveaux séquentiels, entités de boss et système de boutique intégrée.</p>
+        </div>
+        <div class="mode-card">
+          <h3>BOSSFIGHT</h3>
+          <p data-i18n="mBoss">Boucle d'événements dédiée aux affrontements de boss à pattern unique.</p>
+        </div>
+        <div class="mode-card">
+          <h3>FALLING MAZE</h3>
+          <p data-i18n="mFalling">Algorithme de défilement dynamique de grille en temps réel.</p>
+        </div>
+        <div class="mode-card">
+          <h3>INFINITE MAZE</h3>
+          <p data-i18n="mInfinite">Générateur procédural infini basé sur des matrices de tiles.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PACKS DE TELECHARGEMENT ZIP -->
+    <section id="sources">
+      <h2 class="section-title" data-i18n="dTitle">PACKS DE TÉLÉCHARGEMENT</h2>
+      <p class="section-desc" data-i18n="dDesc">Récupérez l'archive complète contenant le fichier .java, le script .bat et les sons nécessaires.</p>
+
+      <div class="download-grid">
+        <div class="lang-box">
+          <h3 data-i18n="boxFrTitle">🇫🇷 VERSION FRANÇAISE</h3>
+          <p data-i18n="boxFrDesc">Contient : Code FR + Script + Dossier sons</p>
+          <a class="dl-package-btn" href="https://github.com/THECALLtesting1/DangerMaze/releases/tag/DM_1_14" target="_blank" rel="noopener">[ TÉLÉCHARGER LE ZIP (FR) ]</a>
+        </div>
+        <div class="lang-box">
+          <h3 data-i18n="boxEnTitle">🇬🇧 ENGLISH VERSION</h3>
+          <p data-i18n="boxEnDesc">Includes : EN Code + Script + Sound folder</p>
+          <a class="dl-package-btn" href="https://github.com/THECALLtesting1/DangerMaze/releases/tag/DM_1_14" target="_blank" rel="noopener">[ DOWNLOAD ZIP (EN) ]</a>
+        </div>
+      </div>
+      
+      <div class="notice" data-i18n="noteFiles">
+        💡 Conseil : Une fois téléchargé, faites un clic droit sur le fichier `.zip` et choisissez "Extraire tout" pour jouer immédiatement.
+      </div>
+    </section>
+
+    <!-- PREREQUIS JAVA -->
+    <section id="jdk">
+      <h2 class="section-title" data-i18n="jTitle">ENVIRONNEMENT DE DÉVELOPPEMENT</h2>
+      <p class="section-desc" data-i18n="jDesc">Pour compiler et exécuter ce code source Java, assurez-vous d'avoir le JDK installé.</p>
+
+      <div class="jdk-grid">
+        <div class="jdk-card">
+          <span style="color: var(--yellow); font-size: 15px;" class="pixel-font">WINDOWS 10</span>
+          <h3>Temurin JDK 21</h3>
+          <p data-i18n="win10Desc">Recommandé pour les utilisateurs sur Windows 10.</p>
+          <a class="jdk-link" href="https://adoptium.net/fr/temurin/releases?arch=x64&os=windows&version=21" target="_blank" rel="noopener">Télécharger JDK 21 ↗</a>
+        </div>
+        <div class="jdk-card">
+          <span style="color: var(--yellow); font-size: 15px;" class="pixel-font">WINDOWS 11</span>
+          <h3>Temurin JDK 25</h3>
+          <p data-i18n="win11Desc">Recommandé pour une compatibilité optimale sur Windows 11.</p>
+          <a class="jdk-link" href="https://adoptium.net/fr/temurin/releases?arch=x64&os=windows&version=25" target="_blank" rel="noopener">Télécharger JDK 25 ↗</a>
+        </div>
+      </div>
+
+      <div class="notice" data-i18n="noteJdk">
+        ℹ️ Une seule installation du JDK suffit pour compiler et exécuter le projet sur votre machine.
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    DANGER MAZE PROJECT © 2026 · OPEN SOURCE (VERSION 1.14)
+  </footer>
+
+  <script>
+    // Génération de la grille visuelle
+    const mazeContainer = document.getElementById('miniMaze');
+    const layout = [
+      1,1,1,1,1,1,1,1,1,1,1,
+      1,0,0,0,1,0,0,0,0,0,1,
+      1,0,1,0,1,0,1,1,1,0,1,
+      1,0,1,2,0,0,0,0,1,0,1,
+      1,0,1,1,1,0,1,0,0,0,1,
+      1,0,0,0,0,0,1,0,1,0,1,
+      1,1,1,0,1,1,1,0,1,0,1,
+      1,0,0,0,0,0,0,0,0,0,1,
+      1,1,1,1,1,1,1,1,1,1,1
+    ];
+    layout.forEach(cell => {
+      const div = document.createElement('div');
+      div.className = cell === 1 ? 'c-cell c-wall' : (cell === 2 ? 'c-cell c-player' : 'c-cell');
+      mazeContainer.appendChild(div);
+    });
+
+    // Son de clic interactif optionnel
+    let clickSound = null;
+    document.addEventListener('click', () => {
+      if (!clickSound) {
+        clickSound = new Audio('sons/select.wav');
+      }
+    }, { once: true });
+
+    document.addEventListener('click', (e) => {
+      if (e.target.closest('a, button') && clickSound) {
+        clickSound.currentTime = 0;
+        clickSound.play().catch(err => console.log("Audio non chargé ou optionnel :", err));
+      }
+    });
+
+    // Traductions FR / EN dynamiques
+    const translations = {
+      fr: {
+        badge: "● PROJET OPEN SOURCE JAVA",
+        title: "CODE SOURCE DU <span>LABYRINTHE</span>",
+        subtitle: "Téléchargez l'archive complète incluant le code source, le script de lancement et le dossier des sons.",
+        dlBtn: "TÉLÉCHARGER LE PACK",
+        modesBtn: "ARCHITECTURE",
+        mTitle: "MODES IMPLÉMENTÉS",
+        mDesc: "Structure des différents modules de jeu gérés dans le code.",
+        mClassic: "Gestion de 100 niveaux séquentiels, entités de boss et système de boutique intégrée.",
+        mBoss: "Boucle d'événements dédiée aux affrontements de boss à pattern unique.",
+        mFalling: "Algorithme de défilement dynamique de grille en temps réel.",
+        mInfinite: "Générateur procédural infini basé sur des matrices de tiles.",
+        dTitle: "PACKS DE TÉLÉCHARGEMENT",
+        dDesc: "Récupérez l'archive complète contenant le fichier .java, le script .bat et les sons nécessaires.",
+        boxFrTitle: "🇫🇷 VERSION FRANÇAISE",
+        boxFrDesc: "Contient : Code FR + Script + Dossier sons",
+        boxEnTitle: "🇬🇧 ENGLISH VERSION",
+        boxEnDesc: "Includes : EN Code + Script + Sound folder",
+        noteFiles: "💡 Conseil : Une fois téléchargé, faites un clic droit sur le fichier `.zip` et choisissez \"Extraire tout\" pour jouer immédiatement.",
+        jTitle: "ENVIRONNEMENT DE DÉVELOPPEMENT",
+        jDesc: "Pour compiler et exécuter ce code source Java, assurez-vous d'avoir le JDK installé.",
+        win10Desc: "Recommandé pour les utilisateurs sur Windows 10.",
+        win11Desc: "Recommandé pour une compatibilité optimale sur Windows 11.",
+        noteJdk: "ℹ️ Une seule installation du JDK suffit pour compiler et exécuter le projet sur votre machine."
+      },
+      en: {
+        badge: "● JAVA OPEN SOURCE PROJECT",
+        title: "MAZE GAME <span>SOURCE CODE</span>",
+        subtitle: "Download the complete archive including source code, launch script, and the sound folder.",
+        dlBtn: "DOWNLOAD PACK",
+        modesBtn: "ARCHITECTURE",
+        mTitle: "IMPLEMENTED MODES",
+        mDesc: "Structure of the various game modules managed in the codebase.",
+        mClassic: "Management of 100 sequential levels, boss entities, and integrated shop system.",
+        mBoss: "Event loop dedicated to unique pattern boss battles.",
+        mFalling: "Real-time dynamic grid scrolling algorithm.",
+        mInfinite: "Infinite procedural generator based on tile matrices.",
+        dTitle: "DOWNLOAD PACKS",
+        dDesc: "Get the complete archive containing the .java file, .bat script and required sounds.",
+        boxFrTitle: "🇫🇷 VERSION FRANÇAISE",
+        boxFrDesc: "Contient : Code FR + Script + Dossier sons",
+        boxEnTitle: "🇬🇧 ENGLISH VERSION",
+        boxEnDesc: "Includes : EN Code + Script + Sound folder",
+        noteFiles: "💡 Tip: Once downloaded, right-click the `.zip` file and select \"Extract All\" to play right away.",
+        jTitle: "DEVELOPMENT ENVIRONMENT",
+        jDesc: "To compile and run this Java source code, make sure you have the JDK installed.",
+        win10Desc: "Recommended for users on Windows 10.",
+        win11Desc: "Recommended for optimal compatibility on Windows 11.",
+        noteJdk: "ℹ️ A single JDK installation is enough to compile and run the project on your machine."
+      }
+    };
+
+    let lang = 'fr';
+    document.getElementById('langToggle').addEventListener('click', () => {
+      lang = lang === 'fr' ? 'en' : 'fr';
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (translations[lang][key]) {
+          el.innerHTML = translations[lang][key];
+        }
+      });
+    });
+  </script>
+</body>
+</html>
